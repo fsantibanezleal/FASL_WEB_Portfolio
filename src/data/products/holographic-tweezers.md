@@ -11,7 +11,7 @@ icon: tabler:focus-2
 tags: [optics, holography, product-engineering, simulation, browser-workbench]
 proprietary: false
 featured: false
-assetPatterns: [dinhot_00_cover, dinhot_pain, dinhot_situation, dinhot_architecture, dinhot_method]
+assetPatterns: [dinhot_00_cover, dinhot_pain, dinhot_situation, dinhot_architecture, dinhot_method, dinhot_004_]
 github: 'https://github.com/fsantibanezleal/CEFOP_DinHot'
 demo: 'https://dinhot.fasl-work.com'
 website: 'https://dinhot.fasl-work.com'
@@ -19,29 +19,29 @@ website: 'https://dinhot.fasl-work.com'
 challenge: 'Comparing optical-trap designs is difficult when cases, device assumptions and measurement criteria vary between runs. The decision is how a design performs under a stated setup, what trade-offs appear, and which results are modeled rather than measured on physical equipment.'
 challengeEs: 'Comparar diseños de trampas ópticas es difícil cuando los casos, los supuestos del dispositivo y los criterios de medición varían entre ejecuciones. La decisión es cómo se comporta un diseño bajo una configuración explícita, qué compensaciones aparecen y qué resultados son modelados en lugar de medidos en equipos físicos.'
 
-approach: 'DinHot organizes a case, setup, method, seed and metric into a repeatable review workflow. The released product contains 24 methods and 14 defined synthetic cases. Python builds and checks the versioned evidence; the static browser workbench replays those artifacts and re-runs only the methods and cases admitted by its live-lane gate. It models the device and camera feedback; it does not control an SLM or camera.'
-approachEs: 'DinHot organiza cada caso, configuración, método, semilla y métrica en un flujo de revisión reproducible. La versión publicada contiene 24 métodos y 14 casos sintéticos definidos. Python construye y valida la evidencia versionada; el espacio de trabajo estático en el navegador reproduce esos artefactos y vuelve a ejecutar solo los métodos y casos admitidos por la compuerta del carril en vivo. Modela el dispositivo y la retroalimentación de cámara; no controla un SLM ni una cámara.'
+approach: 'DinHot organizes a case, setup, method, seed and metric into a repeatable review workflow. Release 0.02.004 adds device-aware refinement comparisons, flicker-bounded sequences and efficiency-uniformity analysis to its versioned evidence. The static browser workbench replays those artifacts and re-runs only the methods and cases admitted by its live-lane gate. It models the device and camera feedback; it does not control an SLM or camera.'
+approachEs: 'DinHot organiza cada caso, configuración, método, semilla y métrica en un flujo de revisión reproducible. La versión 0.02.004 incorpora comparaciones de refinamiento adaptado al dispositivo, secuencias con límites de parpadeo y análisis de eficiencia-uniformidad a su evidencia versionada. El espacio de trabajo estático en el navegador reproduce esos artefactos y vuelve a ejecutar solo los métodos y casos admitidos por la compuerta del carril en vivo. Modela el dispositivo y la retroalimentación de cámara; no controla un SLM ni una cámara.'
 
 businessContext: 'For teams assessing programmable-light designs, choosing an algorithm is only part of the work. They also need to see how setup assumptions, device limits and measurement criteria shape the result. DinHot gives that review a common case and comparison basis while keeping synthetic output distinct from evidence collected on a physical instrument.'
 businessContextEs: 'Para los equipos que evalúan diseños de luz programable, elegir un algoritmo es solo una parte del trabajo. También necesitan ver cómo los supuestos de configuración, los límites del dispositivo y los criterios de medición afectan el resultado. DinHot ofrece una base común de casos y comparación, y mantiene separados los resultados sintéticos de la evidencia obtenida en un instrumento físico.'
-strategicValue: 'This is applied product engineering around a technical decision: state the scope, keep the execution lanes distinct, make the comparison criteria visible and surface unsupported cases instead of smoothing them over. The 0.02.001 release defines 14 synthetic cases; 13 are baked and C11 is refused by contract 1. Those counts describe product coverage, not an operational or laboratory outcome.'
-strategicValueEs: 'Es ingeniería de producto aplicada a una decisión técnica: declarar el alcance, mantener separados los carriles de ejecución, hacer visibles los criterios de comparación y mostrar los casos no admitidos en vez de ocultarlos. La versión 0.02.001 define 14 casos sintéticos; 13 se procesan y C11 se rechaza mediante el contrato 1. Estas cifras describen la cobertura del producto, no un resultado operacional ni de laboratorio.'
+strategicValue: 'This is applied product engineering around a decision: align the model and metric with the use case, compare methods under shared conditions, and make uncertainty and execution limits visible. Release 0.02.004 contains 1,404 benchmark rows; its deadline rule excludes over-budget runs from wins and recommendations. These are simulator results, not operational or laboratory outcomes.'
+strategicValueEs: 'Es ingeniería de producto aplicada a una decisión: alinear el modelo y la métrica con el caso de uso, comparar métodos bajo condiciones compartidas y hacer visibles la incertidumbre y los límites de ejecución. La versión 0.02.004 contiene 1.404 filas de benchmark; su regla de plazo excluye las ejecuciones fuera de presupuesto de las victorias y recomendaciones. Son resultados del simulador, no resultados operacionales ni de laboratorio.'
 
 kpis: []
 
 metrics:
   - label: 'Released version'
     labelEs: 'Versión publicada'
-    value: '0.02.001'
-    valueEs: '0.02.001'
+    value: '0.02.004'
+    valueEs: '0.02.004'
   - label: 'Methods in comparison'
     labelEs: 'Métodos en comparación'
     value: '24, under common tasks, seeds and metrics'
     valueEs: '24, bajo tareas, semillas y métricas comunes'
   - label: 'Defined case coverage'
     labelEs: 'Cobertura de casos definidos'
-    value: '14 synthetic cases; 13 baked, C11 refused by contract 1'
-    valueEs: '14 casos sintéticos; 13 procesados, C11 rechazado por el contrato 1'
+    value: '1,404 benchmark rows, with deadline checks in every phase'
+    valueEs: '1.404 filas de benchmark, con verificación de plazo en cada fase'
   - label: 'Execution model'
     labelEs: 'Modelo de ejecución'
     value: 'Offline bake, static replay and gated browser execution'
@@ -52,15 +52,15 @@ stack: [Python, NumPy, TypeScript, React, 'Web Workers', Vite]
 
 ## A workbench for review
 
-DinHot is a browser-based simulator and evaluator for optical trap arrays and shaped light fields. The current product grew from DinHotSys, a C++ desktop tool developed at CEFOP. The 0.02.001 release turns that work into a versioned product workflow with a static browser interface, a Python pipeline and a TypeScript engine for the cases and methods that pass the live-lane gate.
+DinHot is a browser-based simulator and evaluator for optical trap arrays and shaped light fields. The current product grew from DinHotSys, a C++ desktop tool developed at CEFOP. Release 0.02.004 continues that work as a versioned product workflow with a static browser interface, a Python pipeline and a TypeScript engine for the cases and methods that pass the live-lane gate.
 
 The product is designed to make the review conditions visible: a named case, an optical setup, a method, a seed and the metrics used to compare the result. The diagram gallery shows the operating context, the proposed modeled bench, the application flow, the execution lanes and the method scope.
 
 ## What the release can support
 
-The released case set has 14 synthetic definitions. Thirteen cases are baked in 0.02.001; C11 is refused by contract 1. Absolute values are outputs of the stated model, not measurements from a calibrated instrument. The browser re-runs only the eligible cases and methods. Other versioned results are replayed from committed artifacts.
+Release 0.02.004 records 1,404 benchmark rows and checks the deadline in every phase. Three of 210 one-second rows exceeded the 1.5x budget; the release excludes over-budget rows from wins and recommendations. Absolute values are outputs of the stated model, not measurements from a calibrated instrument. The browser re-runs only eligible cases and methods. Other versioned results are replayed from committed artifacts.
 
-This boundary matters in a management review: a comparison is useful only when its scope and evidence source are clear. DinHot exposes those conditions rather than presenting a simulated result as a laboratory result or a customer outcome.
+The release also shows why the comparison basis matters. Device-aware refinement has a slightly lower median spread on the modeled crosstalk device, while normalized-error optimization has a lower median on the modeled 4-bit device; five seeds do not establish a reliable winner. In a separate frame-sequence comparison, flicker-bounded sequences reduce phase steps and spread against linear interpolation, while a five-iteration per-frame method is faster and has a higher transient minimum. The continuation curve is not a Pareto-front claim, and its conclusions depend on the metric. These distinctions make the evidence more useful in a management review.
 
 ## Product boundary
 
