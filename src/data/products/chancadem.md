@@ -11,7 +11,7 @@ icon: tabler:hammer
 tags: [mining-optimization, comminution, crushing, population-balance, whiten, evertsson, bond, cone-crusher, onnx, mining]
 proprietary: false
 featured: false
-assetPatterns: [chancadem]
+assetPatterns: [chancadem, chancadem_subspace]
 github: 'https://github.com/fsantibanezleal/CAOS_ChancaDEM'
 demo: 'https://chancadem.fasl-work.com'
 website: 'https://chancadem.fasl-work.com'
@@ -96,6 +96,12 @@ ChancaDEM is an in-browser **crusher-comminution studio**. You set the machine, 
 
 
 ## The model chain
+
+## Current development, outside release 0.18.000
+
+The repository's current main branch adds three HP500 reparameterisations and a lab-jaw history-matching study using CrushDEM 0.10.0. All three candidate routes were rejected by their pre-registered acceptance criteria. These results are development evidence only: they are not included in the live 0.18.000 build, which continues to replay the nine CrushDEM 0.9.1 runs.
+
+![ChancaDEM HP500 subspace comparison across the three screened routes](/images/projects/chancadem_subspace.png)
 
 A **Whiten** classification-breakage population balance solved live by LU (p = (I-C)(I-B*C)^-1 * f, never forming the inverse) over a 28-class root-2 sieve grid, a **JKMRC t10** energy-fineness law (Narayanan and Whiten 1988), an **Austin, Klimpel and Luckie 1984** appearance function, an **Evertsson** reduced-form flow capacity with its unimodal speed hump, and **Bond 1952** power, plus nip-angle geometry and regime detection (choke / trickle / pass-through). Two ONNX models run in-browser: an MLP surrogate that emulates the engine, and a denoising autoencoder over the product-gradation signature that acts as a **surrogate-extrapolation guard** (high score means the query is off the surrogate training manifold), not a plant anomaly detector, since it is trained on the engine own sweep.
 
