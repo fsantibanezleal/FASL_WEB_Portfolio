@@ -23,7 +23,7 @@ tags:
   ]
 proprietary: false
 featured: false
-assetPatterns: [contraste]
+assetPatterns: [contraste, contraste_app_cover]
 github: 'https://github.com/fsantibanezleal/CAOS_Contraste'
 demo: 'https://contraste.fasl-work.com/'
 website: 'https://contraste.fasl-work.com/'
@@ -128,3 +128,7 @@ stack:
     GitHub Pages,
   ]
 ---
+
+The completed December 12 app walkthroughs are available in [English](https://fasl-work.com/videos/contraste_app_en.mp4) and [Spanish](https://fasl-work.com/videos/contraste_app_es.mp4). They show the released 1.03.001 application; the broader diffusion campaign remains under separate review.
+
+![Contraste application walkthrough cover](/images/projects/screenshots/contraste_app_cover_en.png)
